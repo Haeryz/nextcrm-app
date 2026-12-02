@@ -206,7 +206,7 @@ function PurchaseOrderDocument({ data }: { data: MektekPurchaseOrderPdfData }) {
             <Text style={styles.companyName}>PT. MEKTEK TANJUNG LESTARI</Text>
           </View>
           <View style={styles.companyMeta}>
-            <Text>Alamat : Jl. Jend. A. Yani RT. 01 No. 16 Mabu'un,</Text>
+            <Text>Alamat : Jl. Jend. A. Yani RT. 01 No. 16 Mabu&apos;un,</Text>
             <Text>Murung Pudak, Tabalong 71571</Text>
             <Text>Telp / Fax : (0526) 2023535</Text>
             <Text>Email : mektek.ac@yahoo.com</Text>

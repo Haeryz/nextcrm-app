@@ -10,7 +10,6 @@ const originalResolveFilename = Module._resolveFilename;
 
 Module._resolveFilename = function (request, ...rest) {
   if (request === "server-only") {
-    // eslint-disable-next-line no-param-reassign
     request = mockPath;
   }
   return originalResolveFilename.call(this, request, ...rest);
