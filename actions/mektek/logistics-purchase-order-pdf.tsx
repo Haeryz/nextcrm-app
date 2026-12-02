@@ -32,6 +32,12 @@ export type MektekPurchaseOrderPdfData = {
 
 const borderColor = "#202020";
 
+/** PPN Masukan rate used on the Lampiran PO (11% per UU HPP). */
+const PPN_RATE = 0.11;
+
+/** Round to 2 decimals so the PO matches the finance-side Decimal(18,2) math. */
+const roundMoney = (value: number) => Math.round(value * 100) / 100;
+
 const logoPath = resolve(
   process.cwd(),
   "public/images/logo-pt-mektek-tanjung-lestari.jpg",
@@ -47,7 +53,7 @@ const styles = StyleSheet.create({
   },
   companyHeader: {
     flexDirection: "row",
-    alignItems: "flex-end",
+    alignItems: "center",
     justifyContent: "space-between",
     borderBottomWidth: 1.5,
     borderBottomColor: borderColor,
@@ -61,7 +67,7 @@ const styles = StyleSheet.create({
   },
   companyRow: { flexDirection: "row", alignItems: "center" },
   companyName: { fontFamily: "Helvetica-Bold", fontSize: 13 },
-  companyMeta: { width: 245, lineHeight: 1.35 },
+  companyMeta: { width: 240, lineHeight: 1.35 },
   documentTitle: {
     textAlign: "center",
     fontFamily: "Helvetica-Bold",
@@ -110,6 +116,11 @@ const styles = StyleSheet.create({
     width: "13%",
     textAlign: "right",
     fontFamily: "Helvetica-Bold",
+  },
+  totalRow: {
+    backgroundColor: "#f2f2f2",
+    borderTopWidth: 1.5,
+    borderTopColor: borderColor,
   },
   confirmation: {
     borderWidth: 1,
@@ -178,6 +189,12 @@ function PurchaseOrderDocument({ data }: { data: MektekPurchaseOrderPdfData }) {
     amount: item.orderedQuantity * item.unitPrice,
   }));
   const subtotal = items.reduce((total, item) => total + item.amount, 0);
+  // DPP (Dasar Pengenaan Pajak) equals the taxable goods value before tax;
+  // supplier prices on the PO are treated as pre-tax, matching the
+  // Payment Faktur autofill (`buildPaymentFakturPurchaseOrderAutofill`).
+  const dpp = roundMoney(subtotal);
+  const ppn = roundMoney(dpp * PPN_RATE);
+  const total = roundMoney(dpp + ppn);
 
   return (
     <Document title={`Purchase Order ${data.poNumber}`}>
@@ -189,10 +206,8 @@ function PurchaseOrderDocument({ data }: { data: MektekPurchaseOrderPdfData }) {
             <Text style={styles.companyName}>PT. MEKTEK TANJUNG LESTARI</Text>
           </View>
           <View style={styles.companyMeta}>
-            <Text>
-              Alamat : Jl. Jend. A. Yani RT. 01 No. 16 Mabu&apos;un, Murung
-              Pudak, Tabalong 71571
-            </Text>
+            <Text>Alamat : Jl. Jend. A. Yani RT. 01 No. 16 Mabu'un,</Text>
+            <Text>Murung Pudak, Tabalong 71571</Text>
             <Text>Telp / Fax : (0526) 2023535</Text>
             <Text>Email : mektek.ac@yahoo.com</Text>
           </View>
@@ -263,9 +278,23 @@ function PurchaseOrderDocument({ data }: { data: MektekPurchaseOrderPdfData }) {
             </View>
           ))}
           <View style={styles.row} wrap={false}>
-            <Text style={[styles.cell, styles.subtotalLabel]}>Sub Total</Text>
+            <Text style={[styles.cell, styles.subtotalLabel]}>DPP</Text>
             <Text style={[styles.cell, styles.subtotalAmount]}>
-              Rp {formatMoney(subtotal)}
+              Rp {formatMoney(dpp)}
+            </Text>
+            <Text style={[styles.cell, styles.remark]} />
+          </View>
+          <View style={styles.row} wrap={false}>
+            <Text style={[styles.cell, styles.subtotalLabel]}>PPN 11%</Text>
+            <Text style={[styles.cell, styles.subtotalAmount]}>
+              Rp {formatMoney(ppn)}
+            </Text>
+            <Text style={[styles.cell, styles.remark]} />
+          </View>
+          <View style={[styles.row, styles.totalRow]} wrap={false}>
+            <Text style={[styles.cell, styles.subtotalLabel]}>Total</Text>
+            <Text style={[styles.cell, styles.subtotalAmount]}>
+              Rp {formatMoney(total)}
             </Text>
             <Text style={[styles.cell, styles.remark]} />
           </View>
