@@ -309,21 +309,21 @@ function PurchaseOrderDocument({ data }: { data: MektekPurchaseOrderPdfData }) {
           <View style={styles.signatureRow}>
             <View style={styles.signature}>
               <Text>SIGNED / NAME / DATE</Text>
-              <Text style={styles.signatureName}>Suyadi</Text>
+              <Text style={styles.signatureName}>{"\u00A0"}</Text>
               <Text style={styles.signatureRule} />
-              <Text style={styles.signatureRole}>Manager Operasional</Text>
+              <Text style={styles.signatureRole}>Dept. FA</Text>
             </View>
             <View style={styles.signature}>
               <Text>APPROVED BY</Text>
-              <Text style={styles.signatureName}>Suyatno</Text>
+              <Text style={styles.signatureName}>{"\u00A0"}</Text>
               <Text style={styles.signatureRule} />
-              <Text style={styles.signatureRole}>Dept. Logistic</Text>
+              <Text style={styles.signatureRole}>Dept. Purchasing</Text>
             </View>
             <View style={styles.signature}>
               <Text>AUTHORIZED PERSON</Text>
               <Text style={styles.signatureName}>{"\u00A0"}</Text>
               <Text style={styles.signatureRule} />
-              <Text style={styles.signatureRole}>Adm. Logistic</Text>
+              <Text style={styles.signatureRole}>Purchasing Adm.</Text>
             </View>
           </View>
         </View>
